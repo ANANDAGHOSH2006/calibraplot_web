@@ -1,0 +1,13 @@
+run_id,step,actual,predicted
+run_gamma,1,12.91,11.85
+run_gamma,2,15.4,12.89
+run_gamma,3,17.26,14.98
+run_gamma,4,20.37,17.76
+run_gamma,5,22.57,23.37
+run_gamma,6,25.49,26.93
+run_gamma,7,27.1,28.65
+run_gamma,8,29.95,33.5
+run_gamma,9,32.21,30.78
+run_gamma,10,34.84,38.04
+run_gamma,11,37.43,35.42
+run_gamma,12,39.99,37.91

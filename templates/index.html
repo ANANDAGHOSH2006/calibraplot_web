@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalibraPlot (ErrorAudit-MPL)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="container">
+    <!-- Home View (File upload and Send button) -->
+    <section id="home-view" class="card">
+      <header class="brand">
+        <h1>CalibraPlot</h1>
+        <p class="subtitle">ErrorAudit-MPL — Matplotlib &amp; NumPy Diagnostic Reporting Tool</p>
+      </header>
+
+      <div class="upload-box">
+        <label class="upload-btn" for="csv-file-input">
+          📄 Select CSV Files
+        </label>
+        <input type="file" id="csv-file-input" accept=".csv" multiple hidden />
+
+        <label class="upload-btn secondary" for="csv-folder-input">
+          📁 Upload Entire Folder
+        </label>
+        <input type="file" id="csv-folder-input" webkitdirectory directory multiple hidden />
+      </div>
+
+      <div id="file-list" class="file-list">No CSV files selected yet.</div>
+
+      <!-- Chat-style threshold bar and Send button -->
+      <div class="chat-bar">
+        <div class="threshold-wrap">
+          <label for="threshold-input">Threshold (±):</label>
+          <input type="number" id="threshold-input" value="1.0" step="0.1" min="0.1" />
+        </div>
+        <button id="send-btn" class="send-btn" type="button" title="Send &amp; Analyze" aria-label="Send and analyze">
+          ➤
+        </button>
+      </div>
+
+      <p id="error-msg" class="error-msg hidden" role="alert"></p>
+      <div id="loading" class="loading hidden" role="status">Generating diagnostic report, please wait...</div>
+    </section>
+
+    <!-- Report View (Displayed automatically after analysis) -->
+    <section id="report-view" class="card hidden">
+      <div class="report-header no-print">
+        <h2>Diagnostic Report Ready</h2>
+        <div class="action-buttons">
+          <button id="print-btn" class="action-btn print-btn" type="button">🖨️ Print</button>
+          <button id="refresh-btn" class="action-btn refresh-btn" type="button">🔄 Refresh (Home)</button>
+        </div>
+      </div>
+
+      <div class="report-image-wrap">
+        <img id="report-image" alt="CalibraPlot Diagnostic Report" />
+      </div>
+
+      <div class="metrics-table-wrap">
+        <h3>Summary Metrics (NumPy)</h3>
+        <table id="metrics-table">
+          <thead>
+            <tr>
+              <th>Run ID</th>
+              <th>MAE</th>
+              <th>RMSE</th>
+              <th>P90</th>
+              <th>Max Error</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
