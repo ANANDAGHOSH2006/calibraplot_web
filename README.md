@@ -27,8 +27,8 @@ A lightweight **Flask**, **Matplotlib**, and **NumPy** web application for audit
 ---
 
 ## Project Structure
-
-calibraplot-web/
+```text
+calibraplot_web/
 ├── requirements.txt         # Python dependencies
 ├── .gitignore               # Git ignore rules
 ├── README.md                # Project documentation
@@ -47,4 +47,5 @@ calibraplot-web/
 ├── scripts/
 │   └── make_test_data.py    # CLI script to generate sample CSV test files
 └── tests/
-    └── test_web.py          # Automated Flask API & validation test suite
+    └── tests_web.py         # Automated Flask API & validation test suite
+```
